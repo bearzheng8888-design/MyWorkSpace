@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#243b55">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* 自然深蓝色湖泊背景图 */
+            background-image: url('loginbackground.jpg');
+            background-size: cover;
+            background-position: center;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 40px 35px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            text-align: center;
+            width: 320px;
+        }
+
+        .login-card h2 {
+            margin-bottom: 30px;
+            color: #0b3d5f;
+            font-weight: 400;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #1b4b6d;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e0f0f9;
+            border-radius: 14px;
+            background: #ffffff;
+            font-size: 1rem;
+            outline: none;
+            transition: border 0.3s, box-shadow 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #7ab7e0;
+            box-shadow: 0 0 0 4px rgba(122,183,224,0.2);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px 0;
+            background: linear-gradient(135deg, #7ab7e0, #4a90c2);
+            border: none;
+            border-radius: 14px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            margin-top: 5px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(74,144,194,0.5);
+        }
+
+        #message {
+            margin-top: 18px;
+            font-size: 0.9rem;
+            min-height: 22px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <h2>MyWorkSpace</h2>
+        <div class="input-group">
+            <label for="password">密码</label>
+            <input type="password" id="password" placeholder="请输入密码" autofocus>
+        </div>
+        <button onclick="checkPassword()">登 录</button>
+        <div id="message"></div>
+    </div>
+
+    <script>
+        const CORRECT_PASSWORD = "BZ12061988!";
+
+        function checkPassword() {
+            const input = document.getElementById("password");
+            const msg = document.getElementById("message");
+            const userPassword = input.value;
+            if (userPassword === CORRECT_PASSWORD) {
+                msg.style.color = "#2a7d4f";
+                setTimeout(() => {
+                    window.location.href = "home.html";
+                }, 800);
+            } else {
+                msg.style.color = "#c0392b";
+                msg.textContent = "❌ 密码错误，请重试。";
+                input.value = "";
+                input.focus();
+            }
+        }
+
+        document.getElementById("password").addEventListener("keypress", function(e) {
+            if (e.key === "Enter") checkPassword();
+        });
+
+        // 注册 Service Worker（如果存在 sw.js，可安全注册，不会影响样式）
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js').catch(() => {});
+            });
+        }
+    </script>
+</body>
+</html>
